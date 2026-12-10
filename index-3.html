@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#176b55"><title>Sri Manikanta Kirana Manager</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#17231f;background:#f4f7f5}*{box-sizing:border-box}body{margin:0}header{background:#176b55;color:white;padding:18px 16px}header h1{font-size:19px;margin:0 0 4px}header p{margin:0;font-size:13px;opacity:.9}main{max-width:760px;margin:auto;padding:14px}nav{display:flex;gap:7px;overflow:auto;padding:4px 0 12px}nav button,.btn{border:0;border-radius:10px;padding:11px 13px;background:#176b55;color:white;font-weight:650}nav button{white-space:nowrap;background:#dcebe5;color:#174b3c}nav button.active{background:#176b55;color:white}.panel{background:white;border:1px solid #dce5e0;border-radius:14px;padding:14px;margin-bottom:12px}h2{font-size:17px;margin:0 0 12px}.muted{color:#63736c;font-size:13px}label{display:block;font-size:13px;font-weight:600;margin:9px 0 4px}input,select{width:100%;padding:11px;border:1px solid #cbd8d1;border-radius:9px;background:white;font:inherit;min-width:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.stat{background:#edf5f1;border-radius:11px;padding:12px}.stat b{display:block;font-size:21px;margin-top:4px}.item{display:flex;justify-content:space-between;gap:8px;padding:11px 0;border-bottom:1px solid #edf0ee}.item:last-child{border:0}.item strong{display:block}.smallbtn{border:1px solid #cbd8d1;background:white;color:#174b3c;border-radius:8px;padding:7px 9px}.qtygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.qtygrid button{padding:14px 5px;border:1px solid #b9d5c8;border-radius:10px;background:#edf6f1;color:#14513e;font-weight:700}.danger{background:#fff0ee;color:#a32e25}.hidden{display:none!important}.notice{padding:10px;border-radius:9px;background:#fff7df;color:#6e5211;font-size:13px}footer{font-size:12px;color:#63736c;text-align:center;padding:10px}@media(max-width:380px){.grid{grid-template-columns:1fr}.qtygrid{grid-template-columns:repeat(2,1fr)}}
+</style></head><body>
+<header><h1>శ్రీ మణికంఠ హరి ధాత్రి కిరాణా</h1><p>Sri Manikanta Kirana Manager · Offline Sales & Stock</p></header><main>
+<nav id="tabs"><button class="active" data-tab="sales">Sales / అమ్మకాలు</button><button data-tab="products">Products / సరుకులు</button><button data-tab="stock">Stock / స్టాక్</button><button data-tab="report">Reports / రిపోర్ట్</button></nav>
+<section id="sales" class="tab">
+<div class="panel">
+<h2>Quick daily totals · రోజువారీ మొత్తం లెక్క</h2>
+<p class="muted">ప్రతి చిన్న వస్తువును నమోదు చేయాల్సిన అవసరం లేదు. రోజు చివర్లో Cash, UPI, కొనుగోళ్లు, Supplierకు చెల్లింపులు నమోదు చేయండి.</p>
+<label>Date / తేదీ</label><input id="dailyDate" type="date">
+<div class="grid">
+<div><label>Cash sales · నగదు అమ్మకాలు (₹)</label><input id="dailyCash" type="number" min="0" step=".01" placeholder="ఉదా: 4000"></div>
+<div><label>UPI sales · UPI అమ్మకాలు (₹)</label><input id="dailyUpi" type="number" min="0" step=".01" placeholder="ఉదా: 6000"></div>
+<div><label>Stock purchases · కొన్న సరుకు విలువ (₹)</label><input id="dailyPurchases" type="number" min="0" step=".01" placeholder="ఉదా: 3000"></div>
+<div><label>Supplier payments · సప్లయర్‌కు చెల్లింపు (₹)</label><input id="dailySupplier" type="number" min="0" step=".01" placeholder="ఉదా: 2500"></div>
+<div><label>Other shop expenses · ఇతర ఖర్చులు (₹)</label><input id="dailyExpenses" type="number" min="0" step=".01" placeholder="ఉదా: 100"></div>
+</div>
+<label>Notes / గమనిక (optional)</label><input id="dailyNotes" type="text" placeholder="ఉదా: రవి సప్లయర్‌కు పాత బాకీ చెల్లింపు">
+<button class="btn" id="saveDaily" style="margin-top:12px;width:100%">Save daily totals / రోజువారీ లెక్క సేవ్ చేయండి</button>
+<p class="muted" id="dailySaveHint">ఒక తేదీకి ఒక రికార్డు ఉంటుంది. అదే తేదీని మళ్లీ సేవ్ చేస్తే పాత లెక్క update అవుతుంది.</p>
+</div>
+<div class="panel"><h2>Today's quick totals · ఈరోజు మొత్తం</h2><div id="dailyTodaySummary" class="muted">ఇంకా నమోదు కాలేదు.</div></div>
+<div class="panel"><h2>Record a sale · అమ్మకం నమోదు</h2><label>Select product / సరుకు ఎంచుకోండి</label><select id="saleProduct"></select><div class="muted" id="unitHint" style="margin-top:8px">సరుకు ఎంచుకోండి.</div><div class="qtygrid" id="qtyButtons"></div><div class="muted" id="saleHint" style="margin-top:10px">పరిమాణం బటన్ నొక్కితే అమ్మకం నమోదు అవుతుంది.</div></div><div class="stats"><div class="stat"><span class="muted">Today sales · నేటి అమ్మకాలు</span><b id="todayValue">₹0</b></div><div class="stat"><span class="muted">Quantity sold · అమ్మిన పరిమాణం</span><b id="todayQty">0</b></div></div><div class="panel" style="margin-top:12px"><h2>Today's items · నేటి సరుకులు</h2><div id="todayItems" class="muted">ఇంకా అమ్మకాలు నమోదు కాలేదు.</div></div></div></section>
+<section id="products" class="tab hidden"><div class="panel"><h2>Add / Edit product · సరుకు జోడించండి</h2><input type="hidden" id="editId"><label>Product name / సరుకు పేరు</label><input id="pName" placeholder="ఉదా: Kandi Pappu / Surf Excel ₹10"><label>Item type / సరుకు రకం</label><select id="pUnit"><option value="kg">Loose item – KG</option><option value="piece">Packed item – Piece / Packet / Bottle</option></select><div class="grid"><div><label>Buying price (per KG / piece) · కొనుగోలు ధర</label><input id="pBuy" type="number" min="0" step=".01" placeholder="135"></div><div><label>Selling price (per KG / piece) · అమ్మకపు ధర</label><input id="pSell" type="number" min="0" step=".01" placeholder="150"></div></div><label>Opening stock (KG / pieces) · ప్రారంభ స్టాక్</label><input id="pStock" type="number" min="0" step=".001" placeholder="25"><button class="btn" id="saveProduct" style="margin-top:12px;width:100%">Save product / సేవ్ చేయండి</button><p class="muted">గమనిక: ఇప్పటికే ఉన్న సరుకులు Loose (KG)గానే ఉంటాయి. కొత్త packed item ఎంచుకుని Pieceగా add చేయండి.</p></div><div class="panel"><h2>Products list · సరుకుల జాబితా</h2><div id="productList"></div></div></section>
+<section id="stock" class="tab"><div class="panel"><h2>Purchase stock · కొత్త సరుకు వచ్చినప్పుడు</h2><label>Product / సరుకు</label><select id="stockProduct"></select><div class="muted" id="stockUnitHint"></div><label id="stockQtyLabel">Quantity received</label><input id="stockQty" type="number" min="0.001" step=".001" placeholder="25"><button class="btn" id="addStock" style="margin-top:12px;width:100%">Add stock / స్టాక్ కలపండి</button></div><div class="panel"><h2>Current stock · ప్రస్తుతం ఉన్న స్టాక్</h2><div id="stockList"></div></div></section>
+<section id="report" class="tab hidden"><div class="panel"><h2>Daily report · రోజువారీ రిపోర్ట్</h2><label>Choose date / తేదీ</label><input id="reportDate" type="date"><div class="stats" style="margin-top:10px"><div class="stat"><span class="muted">Sales · అమ్మకాలు</span><b id="rSales">₹0</b></div><div class="stat"><span class="muted">Gross profit · స్థూల లాభం</span><b id="rProfit">₹0</b></div></div><div style="margin-top:12px" id="reportItems" class="muted">ఆ తేదీన అమ్మకాలు లేవు.</div><p class="notice" style="margin-top:12px">లాభం = (అమ్మకపు ధర − కొనుగోలు ధర) × అమ్మిన పరిమాణం. ఇది అంచనా స్థూల లాభం మాత్రమే; షాప్ ఖర్చులు తీసివేయలేదు.</p></div><div class="panel">
+<h2>Quick daily summary · రోజువారీ మొత్తం లెక్క</h2>
+<div id="dailyReportSummary" class="muted">ఆ తేదీకి రోజువారీ లెక్క నమోదు కాలేదు.</div>
+<p class="notice" style="margin-top:12px">గమనిక: Stock purchases అనేది కొన్న సరుకు విలువ. Supplier payments అనేది ఆ రోజు నిజంగా చెల్లించిన మొత్తం (పాత బాకీ చెల్లింపులు కూడా ఉండవచ్చు). రెండింటినీ కలిపి ఖర్చుగా తీసుకోకండి. Cash/UPI అమ్మకాల నుంచి Supplier payments, ఇతర ఖర్చులు తీసినది నగదు ప్రవాహం మాత్రమే; అది లాభం కాదు.</p>
+</div>
+<div class="panel"><h2>Data backup · డేటా బ్యాకప్</h2><p class="muted">మొబైల్ మారితే లేదా బ్రౌజర్ డేటా తొలగితే బ్యాకప్ ఫైల్ ఉపయోగపడుతుంది.</p><div class="row"><button class="btn" id="backup">Download backup</button><label class="smallbtn" style="text-align:center">Restore backup<input id="restore" type="file" accept="application/json" class="hidden"></label></div></div></section>
+<footer>Data stays on this device · ఈ మొబైల్‌లోనే డేటా సేవ్ అవుతుంది. తరచూ backup తీసుకోండి.</footer></main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),today=()=>new Date().toLocaleDateString('en-CA'),KEY='smk_manager_v1';
+let db;try{db=JSON.parse(localStorage.getItem(KEY))||{products:[],sales:[]}}catch(e){db={products:[],sales:[]}};db.products=db.products||[];db.sales=db.sales||[];db.daily=db.daily||[];
+// Backward compatibility: products created in older versions remain KG items.
+db.products.forEach(p=>{if(!p.unit)p.unit='kg'});db.sales.forEach(s=>{if(!s.unit)s.unit='kg'});
+const save=()=>localStorage.setItem(KEY,JSON.stringify(db)),money=n=>'₹'+(Number(n)||0).toFixed(2),unitName=u=>u==='piece'?'pieces':'kg',qtyText=(n,u)=>Number(n||0).toFixed(u==='piece'?0:3).replace(/\.?0+$/,'')+' '+unitName(u),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function options(){['saleProduct','stockProduct'].forEach(id=>{let el=$(id),old=el.value;el.innerHTML='';db.products.forEach(p=>{let o=document.createElement('option');o.value=p.id;o.textContent=p.name+' ('+unitName(p.unit||'kg')+')';el.append(o)});if(old)el.value=old})}
+function renderProducts(){$('productList').innerHTML=db.products.length?db.products.map(p=>`<div class="item"><div><strong>${esc(p.name)}</strong><span class="muted">${p.unit==='piece'?'Packed':'Loose'} · Buy ${money(p.buy)}/${unitName(p.unit)} · Sell ${money(p.sell)}/${unitName(p.unit)} · Stock ${qtyText(p.stock,p.unit)}</span></div><div class="row" style="flex:0 0 auto"><button class="smallbtn" data-edit="${p.id}">Edit</button><button class="smallbtn danger" data-del="${p.id}">Delete</button></div></div>`).join(''):'<p class="muted">ఇంకా సరుకులు జోడించలేదు.</p>';options();renderStock()}
+function renderStock(){$('stockList').innerHTML=db.products.length?db.products.map(p=>`<div class="item"><strong>${esc(p.name)} <span class="muted">(${p.unit==='piece'?'Packed':'Loose'})</span></strong><b>${qtyText(p.stock,p.unit)}</b></div>`).join(''):'<p class="muted">Products add చేయండి.</p>';let p=db.products.find(x=>x.id===$('stockProduct').value);$('stockUnitHint').textContent=p?'Unit: '+unitName(p.unit):'';$('stockQtyLabel').textContent=p?'Quantity received ('+unitName(p.unit)+')':'Quantity received';$('stockQty').step=p&&p.unit==='piece'?'1':'.001'}
+function renderToday(){let rows=db.sales.filter(s=>s.date===today()),v=rows.reduce((a,s)=>a+Number(s.amount||0),0);$('todayValue').textContent=money(v);let totalKg=rows.filter(s=>(s.unit||'kg')==='kg').reduce((a,s)=>a+Number(s.qty??(s.grams||0)/1000),0),totalPieces=rows.filter(s=>s.unit==='piece').reduce((a,s)=>a+Number(s.qty??s.grams??0),0);$('todayQty').textContent=qtyText(totalKg,'kg')+' · '+qtyText(totalPieces,'piece');let by={};rows.forEach(s=>{let u=s.unit||'kg',q=s.qty??(u==='kg'?(s.grams||0)/1000:(s.grams||0));by[s.name]=by[s.name]||{q:0,v:0,u};by[s.name].q+=q;by[s.name].v+=Number(s.amount||0)});$('todayItems').innerHTML=Object.keys(by).length?Object.entries(by).map(([n,x])=>`<div class="item"><strong>${esc(n)}<span class="muted">${qtyText(x.q,x.u)} · ${money(x.v)}</span></strong></div>`).join(''):'ఇంకా అమ్మకాలు నమోదు కాలేదు.'}
+function renderReport(){let date=$('reportDate').value||today(),rows=db.sales.filter(s=>s.date===date),v=rows.reduce((a,s)=>a+Number(s.amount||0),0),pr=rows.reduce((a,s)=>a+Number(s.profit||0),0);$('rSales').textContent=money(v);$('rProfit').textContent=money(pr);let by={};rows.forEach(s=>{let u=s.unit||'kg',q=s.qty??(u==='kg'?(s.grams||0)/1000:(s.grams||0));by[s.name]=by[s.name]||{q:0,v:0,p:0,u};by[s.name].q+=q;by[s.name].v+=Number(s.amount||0);by[s.name].p+=Number(s.profit||0)});$('reportItems').innerHTML=Object.keys(by).length?Object.entries(by).map(([n,x])=>`<div class="item"><div><strong>${esc(n)}</strong><span class="muted">${qtyText(x.q,x.u)} sold · Sales ${money(x.v)} · Profit ${money(x.p)}</span></div></div>`).join(''):'ఆ తేదీన అమ్మకాలు లేవు.'}
+function renderQtyButtons(){let p=db.products.find(x=>x.id===$('saleProduct').value),el=$('qtyButtons');el.innerHTML='';if(!p){$('unitHint').textContent='ముందుగా Productsలో సరుకులు జోడించండి.';return}let unit=p.unit||'kg';$('unitHint').textContent=p.name+' · Unit: '+unitName(unit)+' · Rate: '+money(p.sell)+' / '+unitName(unit);let vals=unit==='piece'?[1,2,5,10,20,50]:[100,250,500,1000,2000,5000];vals.forEach(v=>{let b=document.createElement('button');b.dataset.qty=v;b.textContent=unit==='piece'?'+'+v+' '+(v===1?'piece':'pieces'):'+'+(v>=1000?(v/1000)+' kg':v+' g');el.append(b)})}
+
+function getDaily(date){return db.daily.find(x=>x.date===date)}
+function dailyFields(){return ['dailyCash','dailyUpi','dailyPurchases','dailySupplier','dailyExpenses'].map(id=>Number($(id).value||0))}
+function showDailySummary(target,rec){
+ if(!rec){$(target).innerHTML='ఈ తేదీకి రోజువారీ లెక్క నమోదు కాలేదు.';return}
+ let sales=Number(rec.cash||0)+Number(rec.upi||0),out=Number(rec.supplier||0)+Number(rec.expenses||0),movement=sales-out;
+ $(target).innerHTML=`<div class="stats">
+ <div class="stat"><span class="muted">Total sales · మొత్తం అమ్మకాలు</span><b>${money(sales)}</b></div>
+ <div class="stat"><span class="muted">Stock purchases · సరుకు కొనుగోలు</span><b>${money(rec.purchases)}</b></div>
+ <div class="stat"><span class="muted">Supplier payments · సప్లయర్ చెల్లింపులు</span><b>${money(rec.supplier)}</b></div>
+ <div class="stat"><span class="muted">Other expenses · ఇతర ఖర్చులు</span><b>${money(rec.expenses)}</b></div>
+ </div><p class="muted">Cash: ${money(rec.cash)} · UPI: ${money(rec.upi)}<br>Sales − supplier payments − other expenses = ${money(movement)} (నగదు ప్రవాహం మాత్రమే; లాభం కాదు)</p>
+ ${rec.notes?'<p class="muted">గమనిక: '+esc(rec.notes)+'</p>':''}`;
+}
+function loadDailyForm(){
+ let date=$('dailyDate').value||today(),r=getDaily(date);
+ ['dailyCash','dailyUpi','dailyPurchases','dailySupplier','dailyExpenses','dailyNotes'].forEach(id=>$(id).value='');
+ if(r){$('dailyCash').value=r.cash||0;$('dailyUpi').value=r.upi||0;$('dailyPurchases').value=r.purchases||0;$('dailySupplier').value=r.supplier||0;$('dailyExpenses').value=r.expenses||0;$('dailyNotes').value=r.notes||'';$('dailySaveHint').textContent='ఈ తేదీకి ఇప్పటికే లెక్క ఉంది. Save చేస్తే update అవుతుంది.'}
+ else $('dailySaveHint').textContent='ఈ తేదీకి ఇంకా లెక్క నమోదు కాలేదు.';
+ showDailySummary('dailyTodaySummary',getDaily(today()));
+}
+function renderDailyReport(){
+ let date=$('reportDate').value||today();
+ showDailySummary('dailyReportSummary',getDaily(date));
+}
+
+function render(){renderProducts();renderToday();renderReport();renderQtyButtons();renderDailyReport();loadDailyForm()}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab));if(b.dataset.tab==='report')renderReport()}));
+$('pUnit').onchange=()=>{$('pStock').step=$('pUnit').value==='piece'?'1':'.001';$('pBuy').placeholder=$('pUnit').value==='piece'?'5':'135';$('pSell').placeholder=$('pUnit').value==='piece'?'10':'150'};
+$('saveProduct').onclick=()=>{let name=$('pName').value.trim(),unit=$('pUnit').value,buy=Number($('pBuy').value),sell=Number($('pSell').value),stock=Number($('pStock').value||0),id=$('editId').value;if(!name||!Number.isFinite(buy)||!Number.isFinite(sell)||buy<0||sell<0||stock<0||(unit==='piece'&&!Number.isInteger(stock))){alert('పేరు, సరైన ధరలు, స్టాక్ నమోదు చేయండి. Packed item stock పూర్తి piecesలో ఇవ్వండి.');return}if(id){let p=db.products.find(x=>x.id===id);if(p){p.name=name;p.buy=buy;p.sell=sell;p.stock=stock;p.unit=unit}}else db.products.push({id:String(Date.now())+Math.random(),name,buy,sell,stock,unit});['editId','pName','pBuy','pSell','pStock'].forEach(x=>$(x).value='');$('pUnit').value='kg';$('saveProduct').textContent='Save product / సేవ్ చేయండి';save();render()};
+$('productList').addEventListener('click',e=>{let id=e.target.dataset.edit||e.target.dataset.del;if(!id)return;let p=db.products.find(x=>x.id===id);if(e.target.dataset.edit){$('editId').value=p.id;$('pName').value=p.name;$('pBuy').value=p.buy;$('pSell').value=p.sell;$('pStock').value=p.stock;$('pUnit').value=p.unit||'kg';$('saveProduct').textContent='Update product / మార్చండి';window.scrollTo(0,0)}else if(confirm(p.name+' delete చేయాలా?')){db.products=db.products.filter(x=>x.id!==id);save();render()}});
+$('saleProduct').onchange=renderQtyButtons;
+
+// FIX: KG sale buttons are expressed in grams; convert grams to KG before
+// checking stock, calculating amount/profit, and reducing the stock.
+$('qtyButtons').onclick=e=>{
+let q=Number(e.target.dataset.qty);
+let p=db.products.find(x=>x.id===$('saleProduct').value);
+if(!q||!p)return;
+
+let unit=p.unit||'kg';
+let saleQty=unit==='kg'?q/1000:q;
+
+if(unit==='piece'&&!Number.isInteger(saleQty)){
+alert('Piecesలో పూర్తి సంఖ్య మాత్రమే నమోదు చేయండి.');
+return;
+}
+
+if(Number(p.stock)<saleQty){
+alert('Stock సరిపోదు. Available: '+qtyText(p.stock,unit));
+return;
+}
+
+let amount=Number(p.sell)*saleQty;
+let profit=(Number(p.sell)-Number(p.buy))*saleQty;
+p.stock=Number((Number(p.stock)-saleQty).toFixed(3));
+
+db.sales.push({
+id:String(Date.now())+Math.random(),
+date:today(),
+productId:p.id,
+name:p.name,
+unit,
+qty:saleQty,
+grams:unit==='kg'?q:saleQty,
+amount,
+profit
+});
+
+save();
+renderToday();
+renderStock();
+$('saleHint').textContent=p.name+' · '+qtyText(saleQty,unit)+' · '+money(amount)+' నమోదు అయింది.';
+};
+
+$('stockProduct').onchange=renderStock;$('addStock').onclick=()=>{let p=db.products.find(x=>x.id===$('stockProduct').value),q=Number($('stockQty').value);if(!p||!Number.isFinite(q)||q<=0||((p.unit||'kg')==='piece'&&!Number.isInteger(q))){alert('సరుకు, సరైన quantity నమోదు చేయండి. Packed itemsకు పూర్తి pieces మాత్రమే.');return}p.stock=Number(p.stock)+q;$('stockQty').value='';save();renderStock();alert('Stock added · స్టాక్ కలిపారు')};
+
+$('dailyDate').value=today();
+$('dailyDate').onchange=loadDailyForm;
+$('saveDaily').onclick=()=>{
+ let date=$('dailyDate').value;
+ if(!date){alert('తేదీ ఎంచుకోండి.');return}
+ let vals=dailyFields();
+ if(vals.some(v=>!Number.isFinite(v)||v<0)){alert('సరైన మొత్తాలు నమోదు చేయండి.');return}
+ let rec={date,cash:vals[0],upi:vals[1],purchases:vals[2],supplier:vals[3],expenses:vals[4],notes:$('dailyNotes').value.trim()};
+ let old=getDaily(date);
+ if(old)Object.assign(old,rec);else db.daily.push(rec);
+ save();loadDailyForm();renderDailyReport();
+ $('dailySaveHint').textContent='రోజువారీ లెక్క సేవ్ అయింది.';
+};
+$('reportDate').value=today();$('reportDate').onchange=()=>{renderReport();renderDailyReport()};$('backup').onclick=()=>{let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='kirana-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)};$('restore').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!Array.isArray(x.products)||!Array.isArray(x.sales))throw Error();if(confirm('ప్రస్తుత డేటా స్థానంలో బ్యాకప్ డేటా పెట్టాలా?')){db=x;db.daily=db.daily||[];db.products.forEach(p=>{if(!p.unit)p.unit='kg'});db.sales.forEach(s=>{if(!s.unit)s.unit='kg'});save();render();alert('Backup restored')}}catch(err){alert('Invalid backup file')}e.target.value=''};
+render();
+})();
+</script><script>if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.log('Offline setup:',err)))}</script>
+</body></html>
